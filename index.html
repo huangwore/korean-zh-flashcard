@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국어 단어카드 / 韩中单词卡</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* ===== 디자인 토큰 / 设计令牌 ===== */
+:root{
+  --bg:#f3f4fb;
+  --surface:#ffffff;
+  --ink:#171a26;
+  --muted:#6b7280;
+  --line:#e6e8f2;
+  --brand:#4f46e5;
+  --brand-2:#8b5cf6;
+  --brand-soft:#eef0ff;
+  --ok:#0f9f6e;
+  --ok-soft:#e6f7f0;
+  --warn:#c2760a;
+  --warn-soft:#fef4e4;
+  --danger:#dc2626;
+  --danger-soft:#fdeaea;
+  --radius:22px;
+  --shadow:0 12px 34px rgba(26,30,66,.09);
+  --shadow-sm:0 4px 14px rgba(26,30,66,.07);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1200px 600px at 12% -8%, #e7e9ff 0%, rgba(231,233,255,0) 62%),
+    radial-gradient(900px 520px at 92% 0%, #f1e6ff 0%, rgba(241,230,255,0) 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans KR","Noto Sans SC",-apple-system,"Segoe UI","Malgun Gothic","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  line-height:1.5;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+select,input{font-family:inherit;}
+.hidden{display:none !important;}
+
+/* ===== 상단 바 / 顶部栏 ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  padding:16px clamp(16px,4vw,40px);
+  background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;}
+.logo{
+  width:46px;height:46px;flex:0 0 46px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-weight:900;font-size:22px;
+  box-shadow:0 8px 20px rgba(79,70,229,.32);
+}
+.brand h1{font-size:19px;margin:0;font-weight:900;letter-spacing:-.2px;white-space:nowrap;}
+.brand h1 .sep{color:#c3c6d8;font-weight:400;margin:0 4px;}
+.sub{margin:2px 0 0;font-size:12px;color:var(--muted);}
+.progress-wrap{margin-left:auto;min-width:220px;flex:1 1 220px;max-width:340px;}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;}
+.progress-meta b{color:var(--brand);font-weight:900;}
+.bar{height:9px;border-radius:99px;background:#e9ebf7;overflow:hidden;}
+.bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .45s ease;}
+
+/* ===== 레이아웃 / 布局 ===== */
+main{max-width:940px;margin:0 auto;padding:26px clamp(14px,4vw,28px) 64px;}
+
+/* 탭 / 标签页 */
+.tabs{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);padding:6px;border-radius:16px;box-shadow:var(--shadow-sm);}
+.tab{
+  flex:1;padding:11px 10px;border-radius:11px;font-size:14px;font-weight:700;color:var(--muted);
+  transition:.18s;line-height:1.35;
+}
+.tab:hover{color:var(--ink);background:#f7f8fd;}
+.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.28);}
+
+/* 필터 / 筛选 */
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 20px;}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{
+  padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);
+  font-size:13px;font-weight:700;color:var(--muted);transition:.16s;white-space:nowrap;
+}
+.chip:hover{border-color:#cfd3ea;color:var(--ink);}
+.chip.active{background:var(--brand-soft);border-color:#c7cbf7;color:var(--brand);}
+.select-wrap{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--muted);font-weight:700;}
+.select-wrap select{
+  padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  font-size:13px;font-weight:700;color:var(--ink);outline:none;cursor:pointer;
+}
+.select-wrap select:focus{border-color:#c7cbf7;box-shadow:0 0 0 3px rgba(79,70,229,.10);}
+
+/* ===== 학습 카드 / 学习卡片 ===== */
+.card-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.pill{
+  font-size:11.5px;font-weight:900;padding:4px 11px;border-radius:99px;
+  background:var(--brand-soft);color:var(--brand);letter-spacing:.2px;
+}
+.pill.ghost{background:#f1f2f9;color:var(--muted);}
+.pill.rev{background:var(--warn-soft);color:var(--warn);}
+.counter{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;}
+
+.flashcard{position:relative;height:372px;cursor:pointer;}
+.card-inner{position:relative;width:100%;height:100%;}
+.card-face{
+  position:absolute;inset:0;border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px 26px;text-align:center;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);
+  transition:opacity .3s ease, transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+}
+.card-front{
+  opacity:1;transform:scale(1) translateY(0);pointer-events:auto;
+  background:linear-gradient(155deg,#ffffff 0%,#fbfaff 58%,#f5f2ff 100%);
+}
+.card-back{
+  opacity:0;transform:scale(.965) translateY(10px);pointer-events:none;
+  background:linear-gradient(155deg,#f9f7ff 0%,#eff2ff 100%);
+  justify-content:center;text-align:left;align-items:stretch;
+}
+.flashcard.flipped .card-front{opacity:0;transform:scale(.965) translateY(-10px);pointer-events:none;}
+.flashcard.flipped .card-back{opacity:1;transform:scale(1) translateY(0);pointer-events:auto;}
+.word{
+  font-size:clamp(46px,10vw,68px);font-weight:900;letter-spacing:-1.5px;line-height:1.18;
+  background:linear-gradient(135deg,#2b2f57,var(--brand));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  word-break:keep-all;
+}
+.front-hint{margin-top:22px;font-size:12.5px;color:#a2a7bd;line-height:1.7;}
+.speak{
+  position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;
+  background:#f3f4fd;display:grid;place-items:center;font-size:17px;transition:.16s;
+  border:1px solid var(--line);
+}
+.speak:hover{background:var(--brand-soft);transform:scale(1.06);}
+.speak:active{transform:scale(.95);}
+.back-pos{font-size:11.5px;font-weight:900;color:var(--brand);letter-spacing:.4px;margin-bottom:8px;}
+.back-zh{font-size:28px;font-weight:900;letter-spacing:-.3px;line-height:1.3;margin-bottom:16px;}
+.example{background:rgba(255,255,255,.78);border:1px solid #e3e5f6;border-radius:15px;padding:14px 16px;}
+.example p{margin:0;font-size:14.5px;}
+.ex-ko{font-weight:700;color:#2b2f57;}
+.ex-zh{color:var(--muted);margin-top:6px !important;font-size:13.5px !important;}
+
+/* 버튼 / 按钮 */
+.actions{display:flex;gap:10px;margin-top:16px;}
+.actions.know-row{margin-top:10px;}
+.btn{
+  flex:1;padding:13px 16px;border-radius:14px;font-size:14px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:.16s;border:1px solid transparent;line-height:1.35;
+}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.26);}
+.btn.primary:hover{filter:brightness(1.06);}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--muted);box-shadow:var(--shadow-sm);}
+.btn.ghost:hover{color:var(--ink);border-color:#cfd3ea;}
+.btn.ok{background:var(--ok-soft);color:var(--ok);border-color:#c9ecdd;}
+.btn.ok:hover{background:#d9f2e8;}
+.btn.warn{background:var(--warn-soft);color:var(--warn);border-color:#f7e2bf;}
+.btn.warn:hover{background:#fdeccf;}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.tip{margin:16px 0 0;text-align:center;font-size:12px;color:#a2a7bd;line-height:1.7;}
+
+/* ===== 퀴즈 / 自测 ===== */
+.quiz-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:14px;}
+.quiz-head span:last-child{color:var(--brand);}
+.quiz-prompt{
+  position:relative;background:linear-gradient(160deg,#ffffff,#fbfbff);border:1px solid var(--line);
+  border-radius:var(--radius);padding:34px 26px 26px;text-align:center;box-shadow:var(--shadow);
+}
+.qword{font-size:clamp(38px,8vw,54px);font-weight:900;letter-spacing:-1px;color:#2b2f57;}
+.qhint{margin:12px 0 0;font-size:13px;color:var(--muted);}
+.options{display:grid;gap:10px;margin-top:16px;}
+.opt{
+  padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);
+  font-size:15px;font-weight:700;text-align:left;transition:.16s;display:flex;align-items:center;gap:10px;
+  box-shadow:var(--shadow-sm);
+}
+.opt .idx{
+  width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:#f1f2f9;color:var(--muted);
+  display:grid;place-items:center;font-size:12px;font-weight:900;
+}
+.opt:hover:not(:disabled){border-color:#c7cbf7;background:#fafaff;}
+.opt.correct{border-color:#9fe0c4;background:var(--ok-soft);color:#0b7d56;}
+.opt.correct .idx{background:#c9ecdd;color:#0b7d56;}
+.opt.wrong{border-color:#f6c2c2;background:var(--danger-soft);color:#b91c1c;}
+.opt.wrong .idx{background:#f8d5d5;color:#b91c1c;}
+.opt:disabled{cursor:default;}
+.feedback{min-height:26px;margin-top:12px;font-size:14px;font-weight:800;text-align:center;}
+.feedback.good{color:var(--ok);}
+.feedback.bad{color:var(--danger);}
+.quiz-foot{display:flex;gap:10px;margin-top:16px;}
+.result{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;text-align:center;box-shadow:var(--shadow);margin-top:16px;
+}
+.result .big{font-size:44px;font-weight:900;background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.result .lbl{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.8;}
+
+/* ===== 단어장 / 词表 ===== */
+.search-row{display:flex;gap:10px;margin-bottom:14px;}
+.search-row input{
+  flex:1;padding:13px 16px;border-radius:13px;border:1px solid var(--line);background:var(--surface);
+  font-size:14px;outline:none;box-shadow:var(--shadow-sm);
+}
+.search-row input:focus{border-color:#c7cbf7;box-shadow:0 0 0 3px rgba(79,70,229,.10);}
+.list-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.list-head{display:grid;grid-template-columns:1.1fr 1.1fr 90px 74px;gap:10px;padding:12px 18px;background:#fafaff;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.3px;}
+.row{
+  display:grid;grid-template-columns:1.1fr 1.1fr 90px 74px;gap:10px;align-items:center;
+  padding:14px 18px;border-bottom:1px solid #f1f2f9;font-size:14px;transition:.14s;
+}
+.row:last-child{border-bottom:none;}
+.row:hover{background:#fafaff;}
+.row .k{font-weight:900;color:#2b2f57;}
+.row .z{color:var(--muted);}
+.row .lv{font-size:11.5px;font-weight:900;}
+.row .lv.초급{color:var(--ok);}
+.row .lv.중급{color:var(--brand);}
+.row .lv.고급{color:var(--warn);}
+.row .st{font-size:11.5px;font-weight:800;color:#c3c6d8;text-align:right;}
+.row .st.done{color:var(--ok);}
+.row .st.rev{color:var(--warn);}
+.empty{padding:44px 18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9;}
+.list-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#fafaff;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+.link-btn{font-size:12px;font-weight:800;color:var(--danger);padding:6px 10px;border-radius:9px;}
+.link-btn:hover{background:var(--danger-soft);}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#1f2333;color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+@media (max-width:640px){
+  .topbar{padding:12px 16px;gap:12px;}
+  .brand h1{font-size:16px;white-space:normal;}
+  .sub{font-size:11px;}
+  .progress-wrap{max-width:none;flex-basis:100%;margin-left:0;}
+  .flashcard{height:400px;}
+  .tabs{gap:5px;padding:5px;}
+  .tab{font-size:12.5px;padding:10px 6px;}
+  .select-wrap{margin-left:0;width:100%;}
+  .select-wrap select{flex:1;}
+  .btn{font-size:13px;padding:12px 10px;}
+  .list-head,.row{grid-template-columns:1fr 1fr 62px;font-size:13px;}
+  .list-head > span:last-child,.row .st{display:none;}
+  .back-zh{font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 상단 바 / 顶部栏 ===== -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">한</div>
+    <div>
+      <h1>한국어 단어카드<span class="sep">/</span>韩中单词卡</h1>
+      <p class="sub">TOPIK 필수 어휘 90선 · 90 个 TOPIK 核心词汇</p>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>학습 완료 / 已掌握</span>
+      <span><b id="pMastered">0</b> / <span id="pTotal">90</span></span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="pBar"></div></div>
+  </div>
+</header>
+
+<main>
+  <!-- 탭 / 标签页 -->
+  <nav class="tabs">
+    <button class="tab active" data-mode="study">단어 학습<br>单词学习</button>
+    <button class="tab" data-mode="quiz">셀프 퀴즈<br>自我测验</button>
+    <button class="tab" data-mode="list">전체 단어<br>全部词表</button>
+  </nav>
+
+  <!-- 필터 / 筛选 -->
+  <div class="filters">
+    <div class="chip-row" id="levelRow">
+      <button class="chip active" data-level="all">전체 / 全部</button>
+      <button class="chip" data-level="초급">초급 / 初级</button>
+      <button class="chip" data-level="중급">중급 / 中级</button>
+      <button class="chip" data-level="고급">고급 / 高级</button>
+    </div>
+    <label class="select-wrap">
+      <span>주제 / 主题</span>
+      <select id="topicSelect"></select>
+    </label>
+  </div>
+
+  <!-- ===== 보기 1: 단어 학습 / 单词学习 ===== -->
+  <section id="view-study" class="view">
+    <div class="card-meta">
+      <span class="pill" id="sLevel">초급 / 初级</span>
+      <span class="pill ghost" id="sTopic">일상 / 日常</span>
+      <span class="pill rev hidden" id="sReview">복습 대상 / 待复习</span>
+      <span class="counter" id="sCounter">1 / 90</span>
+    </div>
+
+    <div class="flashcard" id="flashcard">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <button class="speak" id="btnSpeakFront" title="듣기 / 朗读" aria-label="듣기 / 朗读">🔊</button>
+          <div class="word" id="fWord">단어</div>
+          <div class="front-hint">카드를 클릭하면 뜻과 예문이 보여요<br>点击卡片查看释义和例句</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="back-pos" id="fPos">명사 / 名词</div>
+          <div class="back-zh" id="fZh">释义</div>
+          <div class="example">
+            <p class="ex-ko" id="fExKo"></p>
+            <p class="ex-zh" id="fExZh"></p>
+          </div>
+          <button class="speak" id="btnSpeakBack" title="예문 듣기 / 朗读例句" aria-label="예문 듣기 / 朗读例句">🔊</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="btnPrev">← 이전<br>上一个</button>
+      <button class="btn primary" id="btnFlip">뒤집기<br>翻转</button>
+      <button class="btn ghost" id="btnNext">다음<br>下一个 →</button>
+    </div>
+    <div class="actions know-row">
+      <button class="btn warn" id="btnReview">모르겠어요<br>不太会</button>
+      <button class="btn ok" id="btnKnow">알아요<br>认识</button>
+    </div>
+    <p class="tip">단축키 / 快捷键 &nbsp;·&nbsp; Space 뒤집기·翻转 &nbsp;·&nbsp; ← → 이동·切换 &nbsp;·&nbsp; 1 모름·不会 &nbsp;·&nbsp; 2 앎·认识</p>
+  </section>
+
+  <!-- ===== 보기 2: 셀프 퀴즈 / 自我测验 ===== -->
+  <section id="view-quiz" class="view hidden">
+    <div class="quiz-head">
+      <span id="qProgress">문제 0 / 10 · 第 0 / 10 题</span>
+      <span id="qScore">정답 0 · 答对 0</span>
+    </div>
+
+    <div class="quiz-prompt" id="quizPrompt">
+      <div class="qword" id="qWord">준비됐나요?</div>
+      <p class="qhint" id="qHint">현재 선택한 범위에서 10문제가 출제됩니다.<br>将从当前筛选范围中出 10 道题。</p>
+      <button class="speak" id="btnSpeakQuiz" title="듣기 / 朗读" aria-label="듣기 / 朗读">🔊</button>
+    </div>
+
+    <div class="options" id="qOptions"></div>
+    <div class="feedback" id="qFeedback"></div>
+
+    <div class="quiz-foot">
+      <button class="btn primary" id="btnQuizStart">퀴즈 시작 / 开始测验</button>
+      <button class="btn ghost hidden" id="btnQuizNext">다음 문제 / 下一题</button>
+    </div>
+
+    <div class="result hidden" id="quizResult">
+      <div class="big" id="resScore">0 / 10</div>
+      <div class="lbl" id="resText"></div>
+      <div class="quiz-foot">
+        <button class="btn primary" id="btnQuizRestart">다시 풀기 / 再来一轮</button>
+        <button class="btn ghost" id="btnQuizBack">학습으로 / 回到学习</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 보기 3: 전체 단어 / 全部词表 ===== -->
+  <section id="view-list" class="view hidden">
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="단어 · 뜻 검색 / 搜索单词或释义" autocomplete="off">
+    </div>
+    <div class="list-wrap">
+      <div class="list-head">
+        <span>한국어 / 韩语</span>
+        <span>중국어 / 中文</span>
+        <span>등급 / 等级</span>
+        <span style="text-align:right">상태 / 状态</span>
+      </div>
+      <div id="listBody"></div>
+      <div class="list-foot">
+        <span id="listCount">0 개 / 0 个</span>
+        <button class="link-btn" id="btnReset">진행 기록 초기화 / 清空学习记录</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   데이터 / 词汇数据
+   [한국어, 中文, 품사/词性, 등급/等级, 주제/主题, 예문 한국어, 예문 中文]
+   ========================================================= */
+const RAW = [
+  // 일상 / 日常
+  ["아침","早晨；早饭","명사 / 名词","초급","일상","아침에 커피를 마셔요.","早上喝咖啡。"],
+  ["저녁","晚上；晚饭","명사 / 名词","초급","일상","저녁에 친구를 만나요.","晚上和朋友见面。"],
+  ["약속","约定","명사 / 名词","초급","일상","내일 약속이 있어요.","明天有约。"],
+  ["빨래","洗衣","명사 / 名词","초급","일상","주말에 빨래를 해요.","周末洗衣服。"],
+  ["청소","打扫","명사 / 名词","초급","일상","방을 청소했어요.","打扫了房间。"],
+  ["정리하다","整理","동사 / 动词","초급","일상","책상을 정리해 주세요.","请整理一下书桌。"],
+  ["이사","搬家","명사 / 名词","중급","일상","다음 달에 이사를 가요.","下个月搬家。"],
+  ["습관","习惯","명사 / 名词","중급","일상","일찍 일어나는 습관이 있어요.","我有早起的习惯。"],
+  ["깜빡하다","忘记；疏忽","동사 / 动词","중급","일상","약속을 깜빡했어요.","我忘了约定。"],
+  ["여유","从容；宽裕","명사 / 名词","고급","일상","아침에 여유 있게 준비해요.","早上从容地做准备。"],
+
+  // 학교·유학 / 校园留学
+  ["과제","作业","명사 / 名词","초급","학교","과제를 오늘까지 내야 해요.","作业今天之前要交。"],
+  ["시험","考试","명사 / 名词","초급","학교","기말 시험이 곧 있어요.","期末考试快到了。"],
+  ["성적","成绩","명사 / 名词","초급","학교","성적이 생각보다 좋았어요.","成绩比想象中好。"],
+  ["졸업","毕业","명사 / 名词","초급","학교","내년에 졸업해요.","明年毕业。"],
+  ["교수님","教授","명사 / 名词","초급","학교","교수님께 메일을 보냈어요.","给教授发了邮件。"],
+  ["수강신청","选课","명사 / 名词","중급","학교","수강신청은 다음 주에 시작해요.","选课下周开始。"],
+  ["등록금","学费","명사 / 名词","중급","학교","등록금을 납부했어요.","交了学费。"],
+  ["장학금","奖学金","명사 / 名词","중급","학교","장학금을 신청할 거예요.","打算申请奖学金。"],
+  ["발표","发表；展示","명사 / 名词","중급","학교","조별 발표를 준비해요.","准备小组发表。"],
+  ["휴학","休学","명사 / 名词","고급","학교","한 학기 휴학하려고 해요.","想休学一个学期。"],
+  ["논문","论文","명사 / 名词","고급","학교","논문을 수정하고 있어요.","正在修改论文。"],
+
+  // 음식 / 饮食
+  ["밥","饭","명사 / 名词","초급","음식","밥을 먹었어요.","吃过饭了。"],
+  ["국","汤","명사 / 名词","초급","음식","국이 조금 짜요.","汤有点咸。"],
+  ["맵다","辣","형용사 / 形容词","초급","음식","이 떡볶이는 너무 매워요.","这个炒年糕太辣了。"],
+  ["달다","甜","형용사 / 形容词","초급","음식","커피가 너무 달아요.","咖啡太甜了。"],
+  ["시키다","点（餐）","동사 / 动词","초급","음식","뭐 시키실래요?","您想点什么？"],
+  ["배달","外卖；配送","명사 / 名词","초급","음식","오늘은 배달 음식을 먹어요.","今天吃外卖。"],
+  ["반찬","小菜","명사 / 名词","중급","음식","반찬이 정말 맛있어요.","小菜真好吃。"],
+  ["양념","调料；腌制","명사 / 名词","중급","음식","양념을 미리 해 두세요.","请提前腌一下。"],
+  ["포장","打包","명사 / 名词","중급","음식","이거 포장해 주세요.","这个请帮我打包。"],
+  ["식단","食谱；饮食计划","명사 / 名词","고급","음식","식단을 조절하고 있어요.","正在调整饮食结构。"],
+
+  // 교통 / 交通
+  ["지하철","地铁","명사 / 名词","초급","교통","지하철로 학교에 가요.","坐地铁去学校。"],
+  ["버스","公交车","명사 / 名词","초급","교통","버스가 늦게 와요.","公交车来晚了。"],
+  ["출발","出发","명사 / 名词","초급","교통","아홉 시에 출발해요.","九点出发。"],
+  ["도착","到达","명사 / 名词","초급","교통","공항에 도착했어요.","到达机场了。"],
+  ["환승","换乘","명사 / 名词","중급","교통","두 번 환승해야 해요.","要换乘两次。"],
+  ["정류장","车站","명사 / 名词","중급","교통","다음 정류장에서 내리세요.","请在下一站下车。"],
+  ["요금","费用","명사 / 名词","중급","교통","택시 요금이 비쌌어요.","出租车费很贵。"],
+  ["막히다","堵（车）","동사 / 动词","중급","교통","퇴근 시간에는 길이 막혀요.","下班时间路上会堵。"],
+  ["왕복","往返","명사 / 名词","고급","교통","왕복 표를 예매했어요.","订了往返票。"],
+
+  // 감정 / 情感
+  ["기쁘다","高兴","형용사 / 形容词","초급","감정","합격해서 정말 기뻐요.","合格了真高兴。"],
+  ["슬프다","悲伤","형용사 / 形容词","초급","감정","영화가 슬퍼서 울었어요.","电影太悲伤，我哭了。"],
+  ["화나다","生气","동사 / 动词","초급","감정","그 일 때문에 화가 났어요.","因为那件事生气了。"],
+  ["걱정","担心","명사 / 名词","초급","감정","걱정하지 마세요.","别担心。"],
+  ["감사하다","感谢","동사 / 动词","초급","감정","도와주셔서 감사합니다.","谢谢您帮忙。"],
+  ["설레다","心动；激动","동사 / 动词","중급","감정","여행 앞두고 마음이 설레요.","快旅行了，心里很激动。"],
+  ["외롭다","孤独","형용사 / 形容词","중급","감정","혼자라서 조금 외로워요.","一个人有点孤独。"],
+  ["부담","负担","명사 / 名词","중급","감정","부담 갖지 마세요.","别有负担。"],
+  ["후회","后悔","명사 / 名词","중급","감정","그 선택을 후회해요.","后悔那个选择。"],
+  ["만족하다","满足","동사 / 动词","중급","감정","결과에 만족해요.","对结果很满意。"],
+
+  // 건강·운동 / 健康运动
+  ["운동","运动","명사 / 名词","초급","건강","매일 운동을 해요.","每天运动。"],
+  ["다이어트","减肥","명사 / 名词","초급","건강","요즘 다이어트 중이에요.","最近在减肥。"],
+  ["피곤하다","疲倦","형용사 / 形容词","초급","건강","오늘 너무 피곤해요.","今天太累了。"],
+  ["아프다","疼；生病","형용사 / 形容词","초급","건강","배가 아파요.","肚子疼。"],
+  ["병원","医院","명사 / 名词","초급","건강","병원에 가 봐야겠어요.","得去医院看看。"],
+  ["근육","肌肉","명사 / 名词","중급","건강","근육이 생겼어요.","长肌肉了。"],
+  ["체중","体重","명사 / 名词","중급","건강","체중을 줄이고 있어요.","正在减体重。"],
+  ["스트레칭","拉伸","명사 / 名词","중급","건강","운동 전에 스트레칭하세요.","运动前请拉伸。"],
+  ["처방","处方","명사 / 名词","고급","건강","처방전을 받았어요.","拿到了处方。"],
+  ["회복","恢复","명사 / 名词","고급","건강","푹 쉬고 회복했어요.","好好休息后恢复了。"],
+
+  // 쇼핑 / 购物
+  ["가격","价格","명사 / 名词","초급","쇼핑","가격이 괜찮아요.","价格还可以。"],
+  ["할인","打折","명사 / 名词","초급","쇼핑","지금 할인 중이에요.","现在正在打折。"],
+  ["고르다","挑选","동사 / 动词","초급","쇼핑","마음에 드는 걸로 골라 보세요.","挑个喜欢的吧。"],
+  ["교환","换货","명사 / 名词","중급","쇼핑","사이즈가 안 맞아서 교환하려고요.","尺码不合适，想换货。"],
+  ["환불","退款","명사 / 名词","중급","쇼핑","환불이 가능한가요?","可以退款吗？"],
+  ["영수증","收据","명사 / 名词","중급","쇼핑","영수증을 챙겨 주세요.","请给我小票。"],
+  ["배송","配送","명사 / 名词","중급","쇼핑","배송이 내일 도착해요.","明天到货。"],
+  ["품절","售罄","명사 / 名词","고급","쇼핑","인기 상품은 품절이에요.","热门商品已经卖完了。"],
+
+  // 여행 / 旅行
+  ["여행","旅行","명사 / 名词","초급","여행","방학에 여행을 가요.","放假去旅行。"],
+  ["예약","预约；预订","명사 / 名词","초급","여행","호텔을 예약했어요.","订了酒店。"],
+  ["짐","行李","명사 / 名词","초급","여행","짐이 너무 많아요.","行李太多了。"],
+  ["숙소","住宿","명사 / 名词","중급","여행","숙소가 역에서 가까워요.","住宿离车站很近。"],
+  ["관광지","景点","명사 / 名词","중급","여행","유명한 관광지예요.","是有名的景点。"],
+  ["환전","换汇","명사 / 名词","중급","여행","공항에서 환전했어요.","在机场换了钱。"],
+  ["입국","入境","명사 / 名词","고급","여행","입국 심사를 받았어요.","接受了入境审查。"],
+
+  // 직장 / 职场
+  ["회사","公司","명사 / 名词","초급","직장","회사에 출근해요.","去公司上班。"],
+  ["회의","会议","명사 / 名词","초급","직장","회의가 세 시에 있어요.","三点有会议。"],
+  ["보고서","报告书","명사 / 名词","중급","직장","보고서를 작성 중이에요.","正在写报告。"],
+  ["야근","加班","명사 / 名词","중급","직장","어제 야근했어요.","昨天加班了。"],
+  ["마감","截止；截稿","명사 / 名词","중급","직장","마감이 내일이에요.","截止日期是明天。"],
+  ["협력","协作","명사 / 名词","고급","직장","팀과 협력해서 진행했어요.","和团队协作推进的。"],
+
+  // 디지털 / 数码
+  ["충전","充电","명사 / 名词","초급","디지털","휴대폰을 충전해요.","给手机充电。"],
+  ["화면","屏幕","명사 / 名词","초급","디지털","화면이 깨졌어요.","屏幕碎了。"],
+  ["저장","保存","명사 / 名词","초급","디지털","파일을 저장해 주세요.","请保存文件。"],
+  ["설정","设置","명사 / 名词","초급","디지털","설정에서 바꿀 수 있어요.","可以在设置里改。"],
+  ["검색","搜索","명사 / 名词","초급","디지털","검색창에 입력하세요.","请在搜索框里输入。"],
+  ["삭제","删除","명사 / 名词","중급","디지털","사진을 삭제했어요.","删除了照片。"],
+  ["다운로드","下载","명사 / 名词","중급","디지털","앱을 다운로드하세요.","请下载应用。"],
+  ["업데이트","更新","명사 / 名词","중급","디지털","업데이트가 필요해요.","需要更新。"],
+  ["연결","连接","명사 / 名词","중급","디지털","와이파이가 연결되지 않아요.","Wi-Fi 连不上。"]
+];
+
+const WORDS = RAW.map(function (r, i) {
+  return { id: i, ko: r[0], zh: r[1], pos: r[2], level: r[3], topic: r[4], exKo: r[5], exZh: r[6] };
+});
+
+const TOPIC_LABEL = {
+  "일상": "일상 / 日常",
+  "학교": "학교·유학 / 校园留学",
+  "음식": "음식 / 饮食",
+  "교통": "교통 / 交通",
+  "감정": "감정 / 情感",
+  "건강": "건강·운동 / 健康运动",
+  "쇼핑": "쇼핑 / 购物",
+  "여행": "여행 / 旅行",
+  "직장": "직장 / 职场",
+  "디지털": "디지털 / 数码"
+};
+
+/* =========================================================
+   상태 / 状态与本地存储
+   ========================================================= */
+const LS_KEY = "kozh-flashcards-v1";
+const store = { mastered: [], review: [], quizTotal: 0, quizCorrect: 0 };
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (Array.isArray(o.mastered)) store.mastered = o.mastered;
+    if (Array.isArray(o.review)) store.review = o.review;
+    if (typeof o.quizTotal === "number") store.quizTotal = o.quizTotal;
+    if (typeof o.quizCorrect === "number") store.quizCorrect = o.quizCorrect;
+  } catch (e) { /* 저장소를 쓸 수 없으면 무시 / 存储不可用时忽略 */ }
+}
+function saveStore() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {}
+}
+const isMastered = function (id) { return store.mastered.indexOf(id) !== -1; };
+const isReview = function (id) { return store.review.indexOf(id) !== -1; };
+
+const state = {
+  mode: "study",
+  level: "all",
+  topic: "all",
+  index: 0,
+  flipped: false,
+  quiz: null
+};
+
+/* =========================================================
+   유틸 / 工具函数
+   ========================================================= */
+const $ = function (id) { return document.getElementById(id); };
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+let toastTimer = null;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
+}
+function currentPool() {
+  return WORDS.filter(function (w) {
+    const lvOk = state.level === "all" || w.level === state.level;
+    const tpOk = state.topic === "all" || w.topic === state.topic;
+    return lvOk && tpOk;
+  });
+}
+
+/* =========================================================
+   음성 / 韩语朗读（浏览器内置语音合成）
+   ========================================================= */
+let koVoice = null;
+let voiceChecked = false;
+function pickVoice() {
+  if (voiceChecked) return koVoice;
+  voiceChecked = true;
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  for (let i = 0; i < voices.length; i++) {
+    if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ko") === 0) { koVoice = voices[i]; break; }
+  }
+  return koVoice;
+}
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = function () { voiceChecked = false; pickVoice(); };
+}
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    toast("이 브라우저는 음성을 지원하지 않아요 / 此浏览器不支持语音");
+    return;
+  }
+  pickVoice();
+  if (!koVoice) {
+    toast("한국어 음성이 설치되어 있지 않아요 / 未检测到韩语语音包");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = koVoice;
+  u.lang = "ko-KR";
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+/* =========================================================
+   상단 진행률 / 顶部进度
+   ========================================================= */
+function renderProgress() {
+  const total = WORDS.length;
+  const done = store.mastered.length;
+  $("pMastered").textContent = done;
+  $("pTotal").textContent = total;
+  $("pBar").style.width = (total ? (done / total) * 100 : 0).toFixed(1) + "%";
+}
+
+/* =========================================================
+   보기 1: 학습 카드 / 学习卡片
+   ========================================================= */
+function renderStudy() {
+  const pool = currentPool();
+  if (!pool.length) {
+    $("fWord").textContent = "—";
+    $("fZh").textContent = "조건에 맞는 단어가 없어요 / 没有符合条件的单词";
+    $("sCounter").textContent = "0 / 0";
+    return;
+  }
+  if (state.index >= pool.length) state.index = 0;
+  if (state.index < 0) state.index = pool.length - 1;
+
+  const w = pool[state.index];
+  $("sLevel").textContent = w.level === "초급" ? "초급 / 初级" : (w.level === "중급" ? "중급 / 中级" : "고급 / 高级");
+  $("sTopic").textContent = TOPIC_LABEL[w.topic] || w.topic;
+  $("sReview").classList.toggle("hidden", !isReview(w.id));
+  $("sCounter").textContent = (state.index + 1) + " / " + pool.length;
+
+  $("fWord").textContent = w.ko;
+  $("fPos").textContent = w.pos;
+  $("fZh").textContent = w.zh;
+  $("fExKo").textContent = w.exKo;
+  $("fExZh").textContent = w.exZh;
+  $("btnKnow").disabled = isMastered(w.id);
+  $("btnKnow").textContent = isMastered(w.id) ? "학습 완료 / 已掌握 ✓" : "알아요 / 认识";
+
+  $("flashcard").classList.toggle("flipped", state.flipped);
+  renderProgress();
+}
+
+function flipCard() {
+  state.flipped = !state.flipped;
+  $("flashcard").classList.toggle("flipped", state.flipped);
+}
+function goStep(delta) {
+  const pool = currentPool();
+  if (!pool.length) return;
+  state.index = (state.index + delta + pool.length) % pool.length;
+  state.flipped = false;
+  renderStudy();
+}
+function markKnown() {
+  const pool = currentPool();
+  if (!pool.length) return;
+  const w = pool[state.index];
+  if (!isMastered(w.id)) {
+    store.mastered.push(w.id);
+    const ri = store.review.indexOf(w.id);
+    if (ri !== -1) store.review.splice(ri, 1);
+    saveStore();
+    toast("저장했어요 · 학습 완료 / 已标记为掌握");
+  }
+  state.flipped = false;
+  if (pool.length > 1) state.index = (state.index + 1) % pool.length;
+  renderStudy();
+  renderList();
+}
+function markReview() {
+  const pool = currentPool();
+  if (!pool.length) return;
+  const w = pool[state.index];
+  if (!isReview(w.id)) { store.review.push(w.id); }
+  const mi = store.mastered.indexOf(w.id);
+  if (mi !== -1) store.mastered.splice(mi, 1);
+  saveStore();
+  toast("복습 목록에 담았어요 / 已加入待复习");
+  state.flipped = false;
+  if (pool.length > 1) state.index = (state.index + 1) % pool.length;
+  renderStudy();
+  renderList();
+}
+
+/* =========================================================
+   보기 2: 퀴즈 / 自我测验
+   ========================================================= */
+const QUIZ_SIZE = 10;
+
+function startQuiz() {
+  const pool = currentPool();
+  if (pool.length < 4) {
+    toast("단어가 4개 이상 필요해요 / 至少需要 4 个单词");
+    return;
+  }
+  const picked = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
+  state.quiz = { list: picked, i: 0, correct: 0, answered: false, locked: false };
+  $("quizPrompt").classList.remove("hidden");
+  $("qOptions").classList.remove("hidden");
+  $("btnQuizStart").classList.add("hidden");
+  $("quizResult").classList.add("hidden");
+  $("qHint").innerHTML = "이 단어의 뜻은?<br>这个单词的意思是？";
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const q = state.quiz;
+  if (!q) return;
+  const w = q.list[q.i];
+  q.answered = false;
+  q.locked = false;
+
+  $("qProgress").textContent = "문제 " + (q.i + 1) + " / " + q.list.length + " · 第 " + (q.i + 1) + " / " + q.list.length + " 题";
+  $("qScore").textContent = "정답 " + q.correct + " · 答对 " + q.correct;
+  $("qWord").textContent = w.ko;
+  $("qFeedback").textContent = "";
+  $("qFeedback").className = "feedback";
+  $("btnQuizNext").classList.add("hidden");
+
+  // 보기 4개 생성 / 生成 4 个选项
+  const others = shuffle(WORDS.filter(function (x) { return x.id !== w.id; })).slice(0, 3);
+  const opts = shuffle(others.concat([w]));
+  const box = $("qOptions");
+  box.innerHTML = "";
+  opts.forEach(function (o, idx) {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.dataset.id = String(o.id);
+    const s1 = document.createElement("span"); s1.className = "idx"; s1.textContent = String(idx + 1);
+    const s2 = document.createElement("span"); s2.textContent = o.zh;
+    b.appendChild(s1); b.appendChild(s2);
+    b.addEventListener("click", function () { answerQuiz(o.id === w.id, b, w); });
+    box.appendChild(b);
+  });
+}
+
+function answerQuiz(isRight, btn, w) {
+  const q = state.quiz;
+  if (!q || q.locked) return;
+  q.locked = true;
+  q.answered = true;
+  store.quizTotal += 1;
+
+  const buttons = $("qOptions").querySelectorAll(".opt");
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].disabled = true;
+    if (Number(buttons[i].dataset.id) === w.id) buttons[i].classList.add("correct");
+  }
+  if (isRight) {
+    q.correct += 1;
+    store.quizCorrect += 1;
+    $("qFeedback").textContent = "정답이에요! / 回答正确！";
+    $("qFeedback").className = "feedback good";
+  } else {
+    btn.classList.add("wrong");
+    $("qFeedback").textContent = "아쉬워요. 정답: " + w.zh + " / 很接近，正确答案：" + w.zh;
+    $("qFeedback").className = "feedback bad";
+  }
+  saveStore();
+  $("qScore").textContent = "정답 " + q.correct + " · 答对 " + q.correct;
+
+  if (q.i < q.list.length - 1) {
+    $("btnQuizNext").classList.remove("hidden");
+    $("btnQuizNext").textContent = "다음 문제 / 下一题";
+  } else {
+    $("btnQuizNext").classList.remove("hidden");
+    $("btnQuizNext").textContent = "결과 보기 / 查看结果";
+  }
+}
+
+function nextQuiz() {
+  const q = state.quiz;
+  if (!q) return;
+  if (q.i < q.list.length - 1) {
+    q.i += 1;
+    renderQuiz();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  const q = state.quiz;
+  const rate = q.list.length ? Math.round((q.correct / q.list.length) * 100) : 0;
+  $("quizPrompt").classList.add("hidden");
+  $("qOptions").classList.add("hidden");
+  $("qFeedback").textContent = "";
+  $("btnQuizNext").classList.add("hidden");
+  $("quizResult").classList.remove("hidden");
+  $("resScore").textContent = q.correct + " / " + q.list.length;
+  let msg = "";
+  if (rate === 100) msg = "완벽해요! 이대로만 가요 · 全对！保持这个状态";
+  else if (rate >= 80) msg = "아주 좋아요! 거의 다 외웠어요 · 很不错，基本都记住了";
+  else if (rate >= 60) msg = "잘하고 있어요. 틀린 단어만 복습해요 · 继续加油，只复习错的就好";
+  else msg = "괜찮아요, 한 번 더 돌려 봐요 · 没关系，再刷一轮";
+  $("resText").innerHTML = "정답률 " + rate + "% · 正确率 " + rate + "%<br>" + msg;
+}
+
+/* =========================================================
+   보기 3: 단어장 / 词表
+   ========================================================= */
+function renderList() {
+  const q = ($("searchInput").value || "").trim().toLowerCase();
+  const pool = currentPool().filter(function (w) {
+    if (!q) return true;
+    return w.ko.toLowerCase().indexOf(q) !== -1 || w.zh.toLowerCase().indexOf(q) !== -1 || w.pos.toLowerCase().indexOf(q) !== -1;
+  });
+  const body = $("listBody");
+  body.innerHTML = "";
+  if (!pool.length) {
+    const d = document.createElement("div");
+    d.className = "empty";
+    d.textContent = "검색 결과가 없어요 / 没有找到匹配的单词";
+    body.appendChild(d);
+  } else {
+    pool.forEach(function (w) {
+      const row = document.createElement("div");
+      row.className = "row";
+      const k = document.createElement("span"); k.className = "k"; k.textContent = w.ko;
+      const z = document.createElement("span"); z.className = "z"; z.textContent = w.zh;
+      const lv = document.createElement("span"); lv.className = "lv " + w.level;
+      lv.textContent = w.level === "초급" ? "초급 / 初级" : (w.level === "중급" ? "중급 / 中级" : "고급 / 高级");
+      const st = document.createElement("span"); st.className = "st";
+      if (isMastered(w.id)) { st.classList.add("done"); st.textContent = "암기 / 已掌握"; }
+      else if (isReview(w.id)) { st.classList.add("rev"); st.textContent = "복습 / 待复习"; }
+      else { st.textContent = "—"; }
+      row.appendChild(k); row.appendChild(z); row.appendChild(lv); row.appendChild(st);
+      row.addEventListener("click", function () {
+        const idx = currentPool().findIndex(function (x) { return x.id === w.id; });
+        if (idx !== -1) { state.index = idx; state.flipped = false; }
+        switchMode("study");
+        renderStudy();
+      });
+      body.appendChild(row);
+    });
+  }
+  $("listCount").textContent = pool.length + " 개 / " + pool.length + " 个";
+}
+
+/* =========================================================
+   보기 전환 / 视图切换
+   ========================================================= */
+function switchMode(mode) {
+  state.mode = mode;
+  const tabs = document.querySelectorAll(".tab");
+  for (let i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle("active", tabs[i].dataset.mode === mode);
+  }
+  $("view-study").classList.toggle("hidden", mode !== "study");
+  $("view-quiz").classList.toggle("hidden", mode !== "quiz");
+  $("view-list").classList.toggle("hidden", mode !== "list");
+  if (mode === "study") renderStudy();
+  if (mode === "list") renderList();
+  if (mode === "quiz") {
+    if (!state.quiz) {
+      $("quizPrompt").classList.remove("hidden");
+      $("qOptions").classList.add("hidden");
+      $("btnQuizNext").classList.add("hidden");
+      $("quizResult").classList.add("hidden");
+      $("btnQuizStart").classList.remove("hidden");
+      $("qWord").textContent = "준비됐나요?";
+    }
+  }
+}
+
+/* =========================================================
+   초기화 / 初始化
+   ========================================================= */
+function init() {
+  loadStore();
+
+  // 주제 선택지 / 主题选项
+  const sel = $("topicSelect");
+  const allOpt = document.createElement("option");
+  allOpt.value = "all"; allOpt.textContent = "전체 / 全部";
+  sel.appendChild(allOpt);
+  Object.keys(TOPIC_LABEL).forEach(function (k) {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = TOPIC_LABEL[k];
+    sel.appendChild(o);
+  });
+
+  // 탭 / 标签
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () { switchMode(t.dataset.mode); });
+  });
+
+  // 등급 필터 / 等级筛选
+  document.querySelectorAll("#levelRow .chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      document.querySelectorAll("#levelRow .chip").forEach(function (x) { x.classList.remove("active"); });
+      c.classList.add("active");
+      state.level = c.dataset.level;
+      state.index = 0; state.flipped = false;
+      renderStudy(); renderList();
+    });
+  });
+
+  // 주제 필터 / 主题筛选
+  sel.addEventListener("change", function () {
+    state.topic = sel.value;
+    state.index = 0; state.flipped = false;
+    renderStudy(); renderList();
+  });
+
+  // 카드 조작 / 卡片交互
+  $("flashcard").addEventListener("click", flipCard);
+  $("btnFlip").addEventListener("click", flipCard);
+  $("btnPrev").addEventListener("click", function () { goStep(-1); });
+  $("btnNext").addEventListener("click", function () { goStep(1); });
+  $("btnKnow").addEventListener("click", markKnown);
+  $("btnReview").addEventListener("click", markReview);
+
+  $("btnSpeakFront").addEventListener("click", function (e) {
+    e.stopPropagation();
+    const pool = currentPool(); if (pool.length) speak(pool[state.index].ko);
+  });
+  $("btnSpeakBack").addEventListener("click", function (e) {
+    e.stopPropagation();
+    const pool = currentPool(); if (pool.length) speak(pool[state.index].exKo);
+  });
+  $("btnSpeakQuiz").addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (state.quiz && state.quiz.list) speak(state.quiz.list[state.quiz.i].ko);
+  });
+
+  // 퀴즈 버튼 / 测验按钮
+  $("btnQuizStart").addEventListener("click", startQuiz);
+  $("btnQuizNext").addEventListener("click", nextQuiz);
+  $("btnQuizRestart").addEventListener("click", startQuiz);
+  $("btnQuizBack").addEventListener("click", function () { switchMode("study"); });
+
+  // 검색 / 搜索
+  $("searchInput").addEventListener("input", renderList);
+
+  // 기록 초기화 / 清空记录
+  $("btnReset").addEventListener("click", function () {
+    if (!confirm("학습 기록을 모두 지울까요? / 要清空全部学习记录吗？")) return;
+    store.mastered = []; store.review = []; store.quizTotal = 0; store.quizCorrect = 0;
+    saveStore();
+    renderStudy(); renderList(); renderProgress();
+    toast("초기화했어요 / 已清空记录");
+  });
+
+  // 키보드 / 键盘快捷键
+  document.addEventListener("keydown", function (e) {
+    if (state.mode !== "study") return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "select" || tag === "textarea") return;
+    if (e.code === "Space") { e.preventDefault(); flipCard(); }
+    else if (e.key === "ArrowLeft") goStep(-1);
+    else if (e.key === "ArrowRight") goStep(1);
+    else if (e.key === "1") markReview();
+    else if (e.key === "2") markKnown();
+  });
+
+  renderProgress();
+  renderStudy();
+  renderList();
+
+  // URL 바로가기 / 链接直达：?tab=quiz|list|study &flip=1 &start=1
+  try {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get("tab");
+    if (tab === "quiz" || tab === "list" || tab === "study") switchMode(tab);
+    if (params.get("flip") === "1") { state.flipped = true; renderStudy(); }
+    if (tab === "quiz" && params.get("start") === "1") { startQuiz(); }
+  } catch (e) {}
+}
+
+init();
+</script>
+</body>
+</html>
